@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "id": 1,
+      "name": "Unauthorized Lock Command Detection",
+      "topic": "smart_home/#",
+      "forbidden_pattern": "FORCED",
+      "severity": "HIGH"
+    }
+  ]
+}
