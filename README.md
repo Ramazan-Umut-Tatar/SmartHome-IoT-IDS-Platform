@@ -4,10 +4,10 @@
 Bu proje, Batman Üniversitesi Yazılım Mühendisliği bölümü öğrencileri tarafından geliştirilen tamamen sanal tabanlı bir IoT siber güvenlik ve saldırı tespit (IDS) laboratuvarıdır.
 
 ## Ekip Üyeleri
-- **Umut:** IDS Geliştiricisi
-- **Ramazan:** IoT Simülasyon Geliştiricisi
-- **Dilan:** Saldırı Senaryoları Uzmanı
-- **Ahmet:** Arayüz ve Dashboard Uzmanı
+- **Umut:** IDS Sorumlusu
+- **Ramazan:** IoT Simülasyon Sorumlusu
+- **Dilan:** Saldırı Senaryoları Sorumlusu
+- **Ahmet:** Arayüz ve Dashboard Sorumlusu
 - **Ceren:** Raporlama, Entegrasyon & Test Sorumlusu
 
 ## Kurulum ve Çalıştırma
