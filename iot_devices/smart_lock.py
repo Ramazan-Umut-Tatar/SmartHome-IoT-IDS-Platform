@@ -1,25 +1,49 @@
-import paho.mqtt.client as mqtt
-import time
 import json
+import random
+import time
+import paho.mqtt.client as mqtt
+from config import BROKER_HOST, BROKER_PORT, KEEPALIVE
 
-Broker = "localhost"
-Port = 1883
-Topic = "smart_home/lock/status"
+MQTT_TOPIC = "smart_home/lock/data"
+CLIENT_ID = "SmartLock_Sim_01"
 
-def on_message(client, userdata, msg):
-    print(f"Kilit komut alındı: {msg.payload.decode()}")
 
-client = mqtt.Client("SmartLock_Sim")
-client.on_message = on_message
-client.connect(Broker, Port, 60)
-client.subscribe("smart_home/lock/command")
+def on_connect(client, userdata, flags, rc):
+  if rc == 0:
+    print(f"[{CLIENT_ID}] MQTT Broker'a bağlandı.")
 
-print("Akıllı Kilit simülasyonu başlatıldı ve komutlar dinleniyor...")
-client.loop_start()
 
-try:
+def main():
+  client = mqtt.Client(CLIENT_ID)
+  client.on_connect = on_connect
+
+  try:
+    client.connect(BROKER_HOST, BROKER_PORT, keepalive=KEEPALIVE)
+  except Exception as e:
+    print(f"[{CLIENT_ID}] HATA: {e}")
+    return
+
+  client.loop_start()
+
+  try:
     while True:
-        time.sleep(1)
-except KeyboardInterrupt:
+      lock_status = random.choice(["LOCKED", "UNLOCKED"])
+
+      payload = {
+          "device_id": CLIENT_ID,
+          "device_type": "smart_lock",
+          "lock_status": lock_status,
+          "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+      }
+      client.publish(MQTT_TOPIC, json.dumps(payload))
+      print(f"[{CLIENT_ID}] Gönderildi -> {payload}")
+      time.sleep(7)
+  except KeyboardInterrupt:
+    pass
+  finally:
     client.loop_stop()
     client.disconnect()
+
+
+if __name__ == "__main__":
+  main()

@@ -1,0 +1,60 @@
+import subprocess
+import sys
+import time
+
+# iot_devices klasörü altında bulunan aktif cihaz scriptlerimizin listesi
+DEVICE_SCRIPTS = [
+    "smart_fan.py",
+    "smart_light.py",
+    "smart_lock.py",
+    "thermostat.py",
+    "smart_motion_sensor.py",
+    "smart_smoke_detector.py",
+    "smart_energy_meter.py",
+    "smart_garage_door.py",
+    "smart_blinds.py",
+    "smart_contact_sensor.py",
+    "smart_water_leak.py",
+    "smart_robot_vacuum.py",
+    "smart_gas_leak.py",
+    "smart_air_purifier.py",
+    "smart_irrigation.py",
+]
+
+
+def main():
+  processes = []
+  print("🏠 [MASTER RUNNER] Tüm akıllı ev cihazları simülasyonu başlatılıyor...")
+
+  try:
+    # Her bir cihaz scriptini ayrı bir süreç (process) olarak başlat
+    for script in DEVICE_SCRIPTS:
+      print(f"[*] Başlatılıyor: {script}")
+      p = subprocess.Popen([sys.executable, script])
+      processes.append(p)
+      # Cihazların broker'ı aynı anda boğmaması için küçük bir gecikme
+      time.sleep(0.3)
+
+    print(
+        "\n✅ [MASTER RUNNER] Tüm cihazlar aktif ve veri akışı başladı! (Durdurmak"
+        " için CTRL+C basınız)\n"
+    )
+
+    # Süreçlerin çalışmaya devam etmesini sağla
+    while True:
+      time.sleep(1)
+
+  except KeyboardInterrupt:
+    print(
+        "\n🛑 [MASTER RUNNER] Durdurma sinyali alındı, tüm cihazlar"
+        " kapatılıyor..."
+    )
+    # Çalışan tüm alt süreçleri sonlandır
+    for p in processes:
+      p.terminate()
+      p.wait()
+    print("👋 [MASTER RUNNER] Tüm cihaz simülasyonları güvenle kapatıldı.")
+
+
+if __name__ == "__main__":
+  main()
