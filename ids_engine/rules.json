@@ -1,11 +1,21 @@
 {
   "rules": [
     {
-      "id": 1,
-      "name": "Unauthorized Lock Command Detection",
-      "topic": "smart_home/#",
-      "forbidden_pattern": "FORCED",
-      "severity": "HIGH"
+      "id": "R001",
+      "name": "Yetkisiz Kilit Açma",
+      "topic": "smart_home/+/lock",
+      "condition_type": "regex",
+      "pattern": "(?i)unlock|force_open",
+      "severity": "Critical"
+    },
+    {
+      "id": "R002",
+      "name": "Anormal Sıcaklık Değeri (Spoofing)",
+      "topic": "smart_home/+/thermostat",
+      "condition_type": "threshold",
+      "key": "temperature",
+      "max_limit": 45,
+      "severity": "High"
     }
   ]
 }
