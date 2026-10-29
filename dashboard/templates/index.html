@@ -16,6 +16,14 @@
             color: #e2e8f0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
+        .device-scroll-container {
+            max-height: 480px; /* Pencerenin maksimum yüksekliği */
+            overflow-y: auto;  /* Dikey kaydırma çubuğu */
+            overflow-x: hidden;
+            padding-right: 8px; /* Scrollbar için boşluk */
+        }
+
         
         .soc-header {
             background: linear-gradient(90deg, #111827 0%, #0f172a 100%);
@@ -36,6 +44,14 @@
             box-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
         }
 
+        .json-box {
+            height: 140px; /* Kutunun sabit yüksekliği */
+            overflow-y: auto; /* Sadece dikey kaydırma */
+            overflow-x: hidden; /* Yatay kaydırmayı iptal et */
+            white-space: pre-wrap; /* JSON içindeki uzun metinleri (timestamp vb.) alt satıra kır */
+            word-break: break-all; /* Taşan uzun kelimeleri böl */
+        }
+
         .stat-card {
             background: linear-gradient(145deg, #111827, #1e293b);
             border-left: 4px solid #0ea5e9;
@@ -46,13 +62,15 @@
             color: #10b981;
             font-family: 'Courier New', Courier, monospace;
             font-size: 0.85rem;
-            height: 280px;
-            overflow-y: auto;
+            height: 825px; /* Sol taraftaki yapıya denk gelecek sabit yükseklik */
+            overflow-y: auto; /* Ekranı uzatmaz, sağda kendi scroll barını çıkarır */
             border: 1px solid #374151;
-            border-radius: 8px;
+            border-radius: 0 0 8px 8px;
             padding: 15px;
             box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
         }
+
+
         .terminal-box p { margin: 0; padding: 3px 0; border-bottom: 1px dashed #1f2937; }
         .log-alert { color: #ef4444 !important; font-weight: bold; }
         .log-time { color: #6b7280; margin-right: 8px; }
@@ -157,12 +175,17 @@
                 </div>
 
                 <h5 class="text-light mb-3"><i class="fa-solid fa-server me-2"></i>Aktif IoT Düğümleri (Nodes)</h5>
-                <div id="deviceCards" class="row g-3"></div>
-            </div>
+                
+                <!-- Scroll kapsayıcısı ve cihaz listesi (BURASI DOĞRU YER) -->
+                <div class="device-scroll-container">
+                    <div id="deviceCards" class="row g-3"></div>
+                </div>
+            </div> <!-- SOL SÜTUN KAPANAN DİV (Muhtemelen bunu sildin veya yerini değiştirdin) -->
 
             <!-- Sağ Sütun: Canlı Sistem Logları -->
+            <!-- Sağ Sütun: Canlı Sistem Logları -->
             <div class="col-lg-4">
-                <div class="card p-0 h-100 border-info">
+                <div class="card p-0 border-info">
                     <div class="card-header bg-dark border-info text-info d-flex justify-content-between align-items-center">
                         <span><i class="fa-solid fa-terminal me-2"></i>Canlı Sistem Logları</span>
                         <span class="spinner-grow spinner-grow-sm text-success" role="status"></span>
@@ -175,7 +198,9 @@
                     </div>
                 </div>
             </div>
-        </div>
+
+
+
 
         <!-- Alt Bölüm: IDS Alarmları Tablosu + Filtreleme & CSV İndirme -->
         <div class="row mt-4 mb-5">
@@ -281,6 +306,10 @@
 
         function addTerminalLog(message, isAlert = false) {
             const terminal = document.getElementById('terminalBox');
+            
+            // Kullanıcının kaydırma çubuğunun en altta olup olmadığını kontrol et (50px tolerans)
+            const isScrolledToBottom = terminal.scrollHeight - terminal.clientHeight <= terminal.scrollTop + 50;
+            
             const time = new Date().toLocaleTimeString();
             const p = document.createElement('p');
             
@@ -292,12 +321,17 @@
             }
             
             terminal.appendChild(p);
-            terminal.scrollTop = terminal.scrollHeight;
+            
+            // Eğer kullanıcı zaten en alttaysa yeni log gelince aşağı kaydır, değilse sabit bırak
+            if (isScrolledToBottom) {
+                terminal.scrollTop = terminal.scrollHeight;
+            }
             
             if(terminal.children.length > 100) {
                 terminal.removeChild(terminal.firstChild);
             }
         }
+
 
         socket.on('stats_update', function(stats) {
             document.getElementById('statMessages').innerText = stats.total_messages;
@@ -337,7 +371,7 @@
                             <span class="badge bg-success rounded-pill">Online</span>
                         </div>
                         <small class="text-muted d-block mb-2">${topic}</small>
-                        <pre class="text-light m-0 p-2 bg-black rounded" style="font-size: 0.78rem;" id="data-${deviceId}"></pre>
+                        <pre class="text-light m-0 p-2 bg-black rounded json-box" style="font-size: 0.78rem;" id="data-${deviceId}"></pre>
                     </div>
                 `;
                 container.appendChild(card);
