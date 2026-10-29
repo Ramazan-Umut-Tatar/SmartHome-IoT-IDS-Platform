@@ -3,7 +3,7 @@
     {
       "id": "R001",
       "name": "Yetkisiz Kilit Açma",
-      "topic": "smart_home/+/lock",
+      "topic": "smart_home/lock/command",
       "condition_type": "regex",
       "pattern": "(?i)unlock|force_open",
       "severity": "Critical"

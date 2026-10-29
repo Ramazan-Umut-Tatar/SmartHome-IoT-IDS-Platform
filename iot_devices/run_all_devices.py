@@ -3,23 +3,25 @@ import sys
 import time
 
 # iot_devices klasörü altında bulunan aktif cihaz scriptlerimizin listesi
+# iot_devices klasörü altında bulunan aktif cihaz scriptlerimizin listesi (Yolları eklendi)
 DEVICE_SCRIPTS = [
-    "smart_fan.py",
-    "smart_light.py",
-    "smart_lock.py",
-    "thermostat.py",
-    "smart_motion_sensor.py",
-    "smart_smoke_detector.py",
-    "smart_energy_meter.py",
-    "smart_garage_door.py",
-    "smart_blinds.py",
-    "smart_contact_sensor.py",
-    "smart_water_leak.py",
-    "smart_robot_vacuum.py",
-    "smart_gas_leak.py",
-    "smart_air_purifier.py",
-    "smart_irrigation.py",
+    "iot_devices/smart_fan.py",
+    "iot_devices/smart_light.py",
+    "iot_devices/smart_lock.py",
+    "iot_devices/thermostat.py",
+    "iot_devices/smart_motion_sensor.py",
+    "iot_devices/smart_smoke_detector.py",
+    "iot_devices/smart_energy_meter.py",
+    "iot_devices/smart_garage_door.py",
+    "iot_devices/smart_blinds.py",
+    "iot_devices/smart_contact_sensor.py",
+    "iot_devices/smart_water_leak.py",
+    "iot_devices/smart_robot_vacuum.py",
+    "iot_devices/smart_gas_leak.py",
+    "iot_devices/smart_air_purifier.py",
+    "iot_devices/smart_irrigation.py",
 ]
+
 
 
 def main():

@@ -32,8 +32,15 @@ def on_message(client, userdata, msg):
         return
         
     try:
-        payload = json.loads(msg.payload.decode('utf-8'))
-    except json.JSONDecodeError:
+        raw_payload = msg.payload.decode('utf-8')
+        
+        # Gelen verinin JSON olup olmadığını kontrol et, değilse metin olarak sözlüğe çevir
+        try:
+            payload = json.loads(raw_payload)
+        except json.JSONDecodeError:
+            payload = {"raw_message": raw_payload}
+            
+    except Exception:
         return
 
     for rule in RULES:
@@ -42,12 +49,12 @@ def on_message(client, userdata, msg):
             
             if rule['condition_type'] == 'regex':
                 payload_str = json.dumps(payload)
-                if re.search(rule['pattern'], payload_str):
+                if re.search(rule['pattern'], payload_str, re.IGNORECASE):
                     is_violation = True
                     
             elif rule['condition_type'] == 'threshold':
-                key = rule['key']
-                if key in payload:
+                key = rule.get('key')
+                if key and key in payload:
                     val = payload[key]
                     if isinstance(val, (int, float)) and val > rule['max_limit']:
                         is_violation = True
@@ -63,6 +70,7 @@ def on_message(client, userdata, msg):
                 }
                 print(f"[ALARM] {rule['severity']} - {rule['name']} algılandı! Topic: {msg.topic}")
                 client.publish("smart_home/alerts", json.dumps(alert))
+
 
 # Paho-MQTT sürüm farklılıklarını tolere etmek için temel client
 client = mqtt.Client()

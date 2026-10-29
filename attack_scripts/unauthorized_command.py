@@ -1,8 +1,15 @@
-import paho.mqtt.client as mqtt
+# Dosya Yolu: attack_scripts/unauthorized_command.py
 import time
+import paho.mqtt.client as mqtt
 
-client = mqtt.Client("Unauthorized_Attacker")
-# localhost yerine 127.0.0.1 yaptık
+# Paho-MQTT v2.0+ sürüm uyumluluğu için callback API sürümünü belirtiyoruz
+try:
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, "Unauthorized_Attacker")
+except AttributeError:
+    # Eski sürüm paho-mqtt kullananlar için yedek tanım
+    client = mqtt.Client("Unauthorized_Attacker")
+
+# localhost yerine 127.0.0.1 bağlandık
 client.connect("127.0.0.1", 1883, 60)
 
 client.loop_start()

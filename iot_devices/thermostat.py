@@ -4,7 +4,7 @@ import time
 import paho.mqtt.client as mqtt
 from config import BROKER_HOST, BROKER_PORT, KEEPALIVE
 
-MQTT_TOPIC = "smart_home/thermostat/data"
+MQTT_TOPIC = "smart_home/living_room/thermostat"  # Topic kurala uygun hale getirildi
 CLIENT_ID = "Thermostat_Sim_01"
 
 
@@ -14,7 +14,9 @@ def on_connect(client, userdata, flags, rc):
 
 
 def main():
-  client = mqtt.Client(CLIENT_ID)
+  client = mqtt.Client(
+    client_id=CLIENT_ID, callback_api_version=mqtt.CallbackAPIVersion.VERSION1
+  )
   client.on_connect = on_connect
 
   try:
@@ -34,7 +36,7 @@ def main():
       payload = {
           "device_id": CLIENT_ID,
           "device_type": "thermostat",
-          "current_temp_c": current_temp,
+          "temperature": current_temp,  # 'current_temp_c' yerine kuralın bekledigi 'temperature' yapildi
           "target_temp_c": target_temp,
           "mode": mode,
           "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),

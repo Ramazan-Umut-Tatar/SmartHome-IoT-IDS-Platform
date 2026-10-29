@@ -15,11 +15,11 @@ services:
     build: ./dashboard
     container_name: smart_home_dashboard
     ports:
-      - "5000:5000"
+      - "5001:5001"  # Portumuzu 5001 yaptık
     volumes:
       - ./dashboard:/app
     environment:
-      - MQTT_BROKER=mqtt-broker
+      - MQTT_BROKER=mqtt-broker  # Docker içindeki servis adı
     depends_on:
       - mqtt-broker
     restart: always
