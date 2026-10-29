@@ -20,7 +20,7 @@ def on_connect(client, userdata, flags, rc):
 
 def main():
   # MQTT Client nesnesini oluştur
-  client = mqtt.Client(CLIENT_ID)
+  client = mqtt.Client(client_id=CLIENT_ID, callback_api_version=mqtt.CallbackAPIVersion.VERSION1)
   client.on_connect = on_connect
 
   # Bağlantı denemesi (Hata yönetimi ile)

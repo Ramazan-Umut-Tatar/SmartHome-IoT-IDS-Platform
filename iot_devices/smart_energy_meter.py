@@ -14,7 +14,7 @@ def on_connect(client, userdata, flags, rc):
 
 
 def main():
-  client = mqtt.Client(CLIENT_ID)
+  client = mqtt.Client(client_id=CLIENT_ID, callback_api_version=mqtt.CallbackAPIVersion.VERSION1)
   client.on_connect = on_connect
 
   try:
