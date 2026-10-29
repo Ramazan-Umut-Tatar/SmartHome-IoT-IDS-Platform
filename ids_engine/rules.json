@@ -16,6 +16,32 @@
       "key": "temperature",
       "max_limit": 45,
       "severity": "High"
+    },
+    {
+      "id": "R003",
+      "name": "Yetkisiz Hareket Algılandı",
+      "topic": "smart_home/+/motion",
+      "condition_type": "regex",
+      "pattern": "(?i)motion_detected|breach",
+      "severity": "Medium"
+    },
+    {
+      "id": "R004",
+      "name": "Kritik Duman Seviyesi İhlali",
+      "topic": "smart_home/+/smoke",
+      "condition_type": "threshold",
+      "key": "smoke_level",
+      "max_limit": 400,
+      "severity": "Critical"
+    },
+    {
+      "id": "R005",
+      "name": "Tehlikeli Gaz Seviyesi Tespiti",
+      "topic": "smart_home/+/gas",
+      "condition_type": "threshold",
+      "key": "gas_ppm",
+      "max_limit": 300,
+      "severity": "Critical"
     }
   ]
 }
