@@ -31,7 +31,7 @@
             box-shadow: 0 4px 15px rgba(14, 165, 233, 0.2);
         }
 
-        .card { 
+        .card {
             background-color: #111827; 
             border: 1px solid #1f2937; 
             border-radius: 12px;
@@ -174,7 +174,7 @@
                     </div>
                 </div>
 
-                <h5 class="text-light mb-3"><i class="fa-solid fa-server me-2"></i>Aktif IoT Düğümleri (Nodes)</h5>
+                <h5 class="text-light mb-3"><i class="fa-solid fa-server me-2"></i>Aktif IoT Düğümleri</h5>
                 
                 <!-- Scroll kapsayıcısı ve cihaz listesi (BURASI DOĞRU YER) -->
                 <div class="device-scroll-container">
@@ -207,13 +207,13 @@
             <div class="col-12">
                 <div class="card border-danger">
                     <div class="card-header bg-dark border-danger d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <h5 class="m-0 text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i>Tespit Edilen Siber Saldırılar (IDS Alarmları)</h5>
+                        <h5 class="m-0 text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i>Tespit Edilen Siber Saldırılar</h5>
                         <div class="d-flex align-items-center gap-2">
                             <!-- Ciddiyet Filtresi -->
                             <select id="severityFilter" onchange="filterAlerts()" class="form-select form-select-sm bg-dark text-light border-secondary" style="width: auto;">
                                 <option value="ALL">Tüm Ciddiyet Seviyeleri</option>
-                                <option value="HIGH">Sadece Yüksek / Kritik (HIGH/CRITICAL)</option>
-                                <option value="MEDIUM">Sadece Orta / Düşük (MEDIUM/LOW)</option>
+                                <option value="HIGH">Sadece Yüksek / Kritik </option>
+                                <option value="MEDIUM">Sadece Orta / Düşük </option>
                             </select>
                             <!-- CSV Dışa Aktar Butonu -->
                             <a href="/export_csv" class="btn btn-sm btn-success">
@@ -229,9 +229,9 @@
                                         <th>Zaman</th>
                                         <th>Kural ID</th>
                                         <th>Ciddiyet</th>
-                                        <th>Saldırı / Kural Adı</th>
-                                        <th>Hedef Topic</th>
-                                        <th>Yakalanan Paket (Snapshot)</th>
+                                        <th>Saldırı Adı</th>
+                                        <th>Hedef </th>
+                                        <th>Yakalanan Paket </th>
                                     </tr>
                                 </thead>
                                 <tbody id="alertsTableBody"></tbody>
@@ -402,6 +402,14 @@
                 rowClass = "table-danger";
             }
             
+            // Ekranda gösterilecek Türkçe ciddiyet isimleri
+            let ciddiyetTR = data.severity || 'HIGH';
+            if(sev === "CRITICAL") ciddiyetTR = "Kritik";
+            else if(sev === "HIGH") ciddiyetTR = "Yüksek";
+            else if(sev === "MEDIUM") ciddiyetTR = "Orta";
+            else if(sev === "LOW") ciddiyetTR = "Düşük";
+
+            
             const ruleId = data.rule_id || 'R-?';
             const ruleName = data.rule_name || data.type || 'Kural İhlali';
             const triggerTopic = data.trigger_topic || data.device || 'Bilinmiyor';
@@ -411,10 +419,10 @@
             row.innerHTML = `
                 <td class="align-middle text-nowrap">${data.timestamp || new Date().toLocaleTimeString()}</td>
                 <td class="align-middle"><span class="badge bg-dark border border-secondary">${ruleId}</span></td>
-                <td class="align-middle"><span class="badge ${badgeClass}">${data.severity || 'HIGH'}</span></td>
+                <td class="align-middle"><span class="badge ${badgeClass}">${ciddiyetTR}</span></td>
                 <td class="align-middle fw-bold">${ruleName}</td>
                 <td class="align-middle"><code class="text-info bg-dark px-2 py-1 rounded">${triggerTopic}</code></td>
-                <td class="align-middle"><small class="font-monospace text-light">${snapshot}</small></td>
+                <td class="align-middle"><small class="font-monospace text-dark">${snapshot}</small></td>
             `;
             
             tbody.insertBefore(row, tbody.firstChild);
