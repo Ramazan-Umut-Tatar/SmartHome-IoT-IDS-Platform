@@ -1,0 +1,13 @@
+@'
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+dashboard/alerts.db
+*.db
+*.sqlite3
+.env
+*.pem
+*.key
+'@ | Set-Content -Encoding UTF8 .gitignore
